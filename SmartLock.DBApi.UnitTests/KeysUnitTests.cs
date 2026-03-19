@@ -92,7 +92,7 @@ namespace SmartLock.DBApi.Tests
             var sut = CreateSut(db);
             var result = await sut.DeleteKeyEntry(key.KeyId);
 
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            Assert.Equal(HttpStatusCode.NoContent, result.StatusCode);
             Assert.Null(await db.Keys.FindAsync(key.KeyId)); // Key should be deleted
             Assert.Null((await db.Events.FirstAsync()).KeyId); // Event's KeyId should be null
         }
